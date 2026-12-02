@@ -5,20 +5,23 @@ require("dotenv").config();
 
 const sequelize = require("./config/database");
 
+const { Profile, Project, Script, User } = require("./models/index");
+
 const PORT = process.env.PORT;
 
 app.get("/status", (req, res) => {
     res.send("AutoShort Studio funcionando");
 }); 
 
-sequelize.authenticate()
+sequelize.sync()
     .then(() => {
-        console.log("Banco de dados conectado com sucesso");
+        console.log("Banco de dados sincronizado com sucesso");
+
+        app.listen(PORT, () => {
+            console.log(`AutoShort Studio rodando na porta ${PORT}`);
+        });
     })
     .catch((error) => {
-        console.log("Erro ao conectar com o banco:", error);
+        console.log("Erro ao sincronizar com o banco:", error);
     });
 
-app.listen(PORT, () => {
-    console.log(`Autoshort Studio rodando na porta ${PORT}`);
-});
